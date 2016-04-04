@@ -23,8 +23,9 @@ decryption functionality means the client can encrypt files that can only be dec
 the mobile device.  This file encryption functionality is available in the command line clients and the
 Windows GUI.
 
-## AuthMe Function Documentation
+## AuthMe Concepts and Function Documentation
 
 The following documents provide information on how to use the various components of AuthMe
 
-1. [Encryption using the Command Line](CommandLineEncryption)
+1. [Encryption Keys](EncryptionKeys)
+2. [Encryption using the Command Line](CommandLineEncryption)
