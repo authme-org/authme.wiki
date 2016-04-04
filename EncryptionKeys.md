@@ -28,3 +28,19 @@ As mentioned above, AuthMe mobile clients register on startup to the service.  W
 ### Deletion
 
 Because the devices only hold the _service key_ when running the AuthMe client, a user can log into their AuthMe account on the service and "delete" a device.  This deletes the copy of the _service key_ that was wrapped using that device's _device key_.  The device can no longer perform authorisations.
+
+## Device Keys
+
+_Device keys_ are unique to a specific mobile device.  They are generated the first time the AuthMe client app is run on the mobile device.  Once the user provides their username and password for the AuthMe service, the device will register to the service.  As described above, the device will generate a _service key_ if none currently exists.  
+
+If however a _service key_ currently does exist, another authorised device (i.e. one that can load the _service key_) can authorise the new device through the AuthMe mobile client.  To do this, the authorising device gets the public key for the new device, wraps the AES component of the _service keys_ in the public key and sends the result back to the service, marked as being the wrapped key for the new device.  As part of this, the device signs the submission to the service so the service can validate the submission comes from a valid device.
+
+## System Keys
+
+_System keys_ are 2048 bit RSA keys stored on the end user PC or desktop.  They are used for encrypting files.  Essentially a file encryption process will generate an AES key, wrap it using the _system key_ and then wrap the result of the first encryption in the _service key_.  This means that to decrypt the file, a request must first go to a mobile device that can decrypt the first wrap using the _service key_ and return the result to the user's PC which can then unwrap _traffic key_ in turn.
+
+This seems like a complicated approach - but it ensures that if the service is compromised, it is still seeing encrypted data for file decryptions.  What is sent through the service is a _session key_ encrypted using the _system key_.  Given this is an RSA 2048 bit key based encryption process, it is considered reasonably secure.
+
+## Traffic Key
+
+_Traffic keys_ are "single use", 256 bit AES keys generated for the purpose of a specific encryption operation.  The will always be wrapped in one of the other types of keys.  And end user should never interact (or even notice) these keys during normal operations.
