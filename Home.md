@@ -1,5 +1,7 @@
 # AuthMe Documentation
 
+## Overview
+
 AuthMe is a set of programs and services revolving around users authorisating security actions 
 from their mobile device.  It comprises:
 
@@ -20,6 +22,8 @@ is used for authentication to the PAM module (there is also code for a Spring ba
 decryption functionality means the client can encrypt files that can only be decrypted when authorised by 
 the mobile device.  This file encryption functionality is available in the command line clients and the
 Windows GUI.
+
+## AuthMe Function Documentation
 
 The following documents provide information on how to use the various components of AuthMe
 
