@@ -39,8 +39,8 @@ If however a _service key_ currently does exist, another authorised device (i.e.
 
 _System keys_ are 2048 bit RSA keys stored on the end user PC or desktop.  They are used for encrypting files.  Essentially a file encryption process will generate an AES key, wrap it using the _system key_ and then wrap the result of the first encryption in the _service key_.  This means that to decrypt the file, a request must first go to a mobile device that can decrypt the first wrap using the _service key_ and return the result to the user's PC which can then unwrap _traffic key_ in turn.
 
-This seems like a complicated approach - but it ensures that if the service is compromised, it is still seeing encrypted data for file decryptions.  What is sent through the service is a _session key_ encrypted using the _system key_.  Given this is an RSA 2048 bit key based encryption process, it is considered reasonably secure.
+This seems like a complicated approach - but it ensures that if the service is compromised, it is still seeing encrypted data for file decryptions.  When requesting a decrypt authorisation, the phone returns the resulting decrypted data back through the AuthMe servers.  Because of this double wrapping process, what is sent through the service is the _traffic key_ wrapped using the _system key_.  Given this is an RSA 2048 bit key based encryption process, it is considered reasonably secure even though the first layer of encryption has been removed.
 
 ## Traffic Keys
 
-_Traffic keys_ are "single use", 256 bit AES keys generated for the purpose of a specific encryption operation.  The will always be wrapped in one of the other types of keys.  And end user should never interact (or even notice) these keys during normal operations.
+_Traffic keys_ are "single use", 256 bit AES keys generated for the purpose of a specific encryption operation.  They will always be wrapped in one of the other types of keys.  And end user should never interact (or even notice) these keys during normal operations.
