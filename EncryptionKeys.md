@@ -41,6 +41,6 @@ _System keys_ are 2048 bit RSA keys stored on the end user PC or desktop.  They 
 
 This seems like a complicated approach - but it ensures that if the service is compromised, it is still seeing encrypted data for file decryptions.  What is sent through the service is a _session key_ encrypted using the _system key_.  Given this is an RSA 2048 bit key based encryption process, it is considered reasonably secure.
 
-## Traffic Key
+## Traffic Keys
 
 _Traffic keys_ are "single use", 256 bit AES keys generated for the purpose of a specific encryption operation.  The will always be wrapped in one of the other types of keys.  And end user should never interact (or even notice) these keys during normal operations.
