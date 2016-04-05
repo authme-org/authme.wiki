@@ -5,9 +5,9 @@
 The AuthMe command line operates the same way in both Windows and *NIX (with some minor variations).
 
 1. [(One off) Generate a System Key](#generate-key)
-2. [Encrypt](#Encrypt)
-3. [Decrypt](#Decrypt)
-4. [Authorise a Decrypt](#Auth)
+2. [Encrypt](#encrypt)
+3. [Decrypt](#decrypt)
+4. [Authorise a Decrypt](#authorise-decrypt)
 
 ## Generate Key
 
